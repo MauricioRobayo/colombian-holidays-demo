@@ -31,6 +31,11 @@ const Footer = () => (
       </a>{' '}
       project.
     </p>
+    <p lang="es">
+      <a href="https://colfirma.com">
+        Consulta empresas colombianas por NIT en Colfirma
+      </a>
+    </p>
     <p>
       <span role="img" aria-label="Fireworks">
         🎆

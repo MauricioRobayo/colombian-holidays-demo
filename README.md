@@ -21,13 +21,13 @@ cd colombian-holidays
 2. Install dependencies
 
 ```sh
-npm install
+pnpm install
 ```
 
 3. Start the server
 
 ```sh
-npm run start
+pnpm start
 ```
 
 ## Contributing

@@ -13,22 +13,24 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v2
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
       - name: Setup node
         uses: actions/setup-node@v3
         with:
           node-version: 18.x
-          cache: npm
+          cache: pnpm
       - name: Install Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Build
-        run: npm run build
+        run: pnpm build
       - name: Upload build
         uses: actions/upload-artifact@v1
         with:
           name: build
           path: build
       - name: Test
-        run: npm test
+        run: pnpm test
   deploy-and-release:
     runs-on: ubuntu-latest
     needs: build-and-test
@@ -40,11 +42,13 @@ jobs:
         uses: actions/download-artifact@v1
         with:
           name: build
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
       - name: Setup node
         uses: actions/setup-node@v3
         with:
           node-version: 18.x
-          cache: npm
+          cache: pnpm
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -53,4 +57,4 @@ jobs:
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+        run: pnpm dlx semantic-release
