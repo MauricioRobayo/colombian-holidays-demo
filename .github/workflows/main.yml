@@ -50,6 +50,8 @@ jobs:
         with:
           node-version: 22.x
           cache: pnpm
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
@@ -58,4 +60,4 @@ jobs:
       - name: Release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm dlx semantic-release
+        run: pnpm exec semantic-release
